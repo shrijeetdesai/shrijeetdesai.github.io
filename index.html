@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrijeet Desai — Data, Portfolio & Investment Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2342;
+  --navy-mid: #1a3560;
+  --navy-light: #e8edf5;
+  --indigo: #2a52a0;
+  --indigo-soft: #d6e0f5;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --amber-mid: #fbbf24;
+  --teal: #0d6e6e;
+  --teal-light: #d0f0ee;
+  --rose: #be3a5a;
+  --rose-light: #fce7ed;
+  --text: #111827;
+  --text2: #4b5563;
+  --text3: #9ca3af;
+  --border: #e5e7eb;
+  --border2: #d1d5db;
+  --bg: #ffffff;
+  --bg2: #f9fafb;
+  --bg3: #f3f4f6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--navy);
+  padding: 0 48px;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: #fff; letter-spacing: 0.01em;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.65);
+  letter-spacing: 0.02em; transition: color .15s;
+}
+.nav-links a:hover { color: var(--amber-mid); }
+.nav-cta {
+  font-size: 13px; font-weight: 600;
+  padding: 7px 20px; background: var(--amber); color: #fff;
+  border-radius: 5px; transition: background .15s;
+}
+.nav-cta:hover { background: #b45309; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 72px 48px 0;
+  overflow: hidden;
+  position: relative;
+}
+/* subtle grid lines behind hero */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 340px;
+  gap: 60px; align-items: end;
+  position: relative; z-index: 1;
+}
+.hero-roles {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.role-pill {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+  padding: 4px 12px; border-radius: 20px;
+  text-transform: uppercase;
+}
+.pill-blue  { background: var(--indigo-soft); color: var(--indigo); }
+.pill-amber { background: var(--amber-light); color: var(--amber); }
+.pill-teal  { background: var(--teal-light);  color: var(--teal);  }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 700; line-height: 1.08; color: #fff;
+  margin-bottom: 20px;
+}
+h1 span { color: var(--amber-mid); font-style: italic; }
+
+.hero-desc {
+  font-size: 15px; color: rgba(255,255,255,0.65);
+  line-height: 1.75; max-width: 540px; margin-bottom: 32px;
+}
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+
+.btn-amber {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px; background: var(--amber); color: #fff;
+  font-size: 13px; font-weight: 600; border-radius: 5px;
+  transition: background .15s, transform .15s;
+}
+.btn-amber:hover { background: #b45309; transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8);
+  font-size: 13px; font-weight: 500; border-radius: 5px;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.btn-ghost:hover { border-color: var(--amber-mid); color: var(--amber-mid); }
+.btn-ghost svg, .btn-amber svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.visa-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500; color: #86efac;
+  background: rgba(134,239,172,0.1);
+  border: 1px solid rgba(134,239,172,0.25);
+  padding: 5px 13px; border-radius: 20px;
+}
+.visa-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: p 2s infinite; }
+@keyframes p { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+/* stat panel inside hero */
+.hero-panel {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0;
+  align-self: end;
+}
+.panel-top {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 14px 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4); text-transform: uppercase;
+}
+.stat-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: rgba(255,255,255,0.08);
+}
+.stat-cell {
+  background: var(--navy);
+  padding: 18px 20px;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; color: var(--amber-mid);
+  line-height: 1; margin-bottom: 5px;
+}
+.stat-lbl { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+/* wave separator */
+.hero-wave {
+  display: block; width: 100%;
+  margin-top: -2px;
+}
+
+/* ── SECTION WRAPPER ── */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 48px; }
+
+section { padding: 68px 0; }
+section + section { border-top: 1px solid var(--border); }
+
+.sec-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 36px;
+}
+.sec-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 4px;
+}
+.tag-blue  { background: var(--indigo-soft); color: var(--indigo); }
+.tag-amber { background: var(--amber-light); color: var(--amber); }
+.tag-teal  { background: var(--teal-light);  color: var(--teal);  }
+.tag-rose  { background: var(--rose-light);  color: var(--rose);  }
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--navy);
+}
+
+/* ── EXPERIENCE ── */
+.exp-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 40px; padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+.exp-item:first-of-type { border-top: 1px solid var(--border); }
+
+.exp-left { padding-top: 3px; }
+.exp-co {
+  font-size: 13px; font-weight: 700; color: var(--indigo);
+  margin-bottom: 4px;
+}
+.exp-when { font-size: 12px; color: var(--text3); line-height: 1.55; }
+.exp-badge {
+  display: inline-block; margin-top: 9px;
+  font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 4px; letter-spacing: 0.03em;
+}
+
+.exp-role { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 13px; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.exp-bullets li {
+  font-size: 14px; color: var(--text2); line-height: 1.65;
+  padding-left: 18px; position: relative;
+}
+.exp-bullets li::before {
+  content: '▸'; position: absolute; left: 0;
+  color: var(--amber); font-size: 11px; top: 3px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chip {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px;
+}
+.chip-blue  { background: var(--indigo-soft); color: var(--indigo); }
+.chip-plain { background: var(--bg3); color: var(--text2); }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.skill-card {
+  border-radius: 10px; padding: 22px 20px;
+  border: 1px solid var(--border);
+  transition: box-shadow .2s, border-color .2s;
+}
+.skill-card:hover { box-shadow: 0 4px 20px rgba(15,35,66,.08); border-color: var(--border2); }
+
+.sk-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 12px;
+}
+.sk-icon-blue  { background: var(--indigo-soft); }
+.sk-icon-amber { background: var(--amber-light); }
+.sk-icon-teal  { background: var(--teal-light); }
+.sk-icon-rose  { background: var(--rose-light); }
+
+.sk-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.sk-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.sk-list li { font-size: 12.5px; color: var(--text2); }
+
+/* ── ROLES ── */
+.roles-strip {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+}
+.role-block { padding: 0 28px; }
+.role-block + .role-block { border-left: 1px solid rgba(255,255,255,0.12); }
+.role-icon { font-size: 22px; margin-bottom: 10px; }
+.role-title { font-size: 14px; font-weight: 700; color: var(--amber-mid); margin-bottom: 6px; }
+.role-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.proj-card {
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.proj-card:hover {
+  border-color: var(--indigo);
+  box-shadow: 0 4px 20px rgba(42,82,160,.1);
+  transform: translateY(-2px);
+}
+.proj-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.proj-name { font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.proj-arrow { color: var(--text3); flex-shrink: 0; transition: color .15s; }
+.proj-card:hover .proj-arrow { color: var(--indigo); }
+.proj-desc { font-size: 13px; color: var(--text2); line-height: 1.6; flex: 1; }
+.proj-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 10px; border-top: 1px solid var(--border);
+}
+.proj-lang { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text3); }
+.lang-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-py { background: #3572A5; }
+.dot-js { background: #f0db4f; border: 1px solid #ddd; }
+.dot-other { background: #00b4b4; }
+.proj-badge {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+}
+
+/* ── EDUCATION ── */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.edu-card {
+  border: 1px solid var(--border); border-radius: 10px; padding: 26px;
+  position: relative; overflow: hidden;
+}
+.edu-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+}
+.edu-card.ucl::before { background: linear-gradient(90deg, var(--indigo), #6e8ce0); }
+.edu-card.vesit::before { background: linear-gradient(90deg, var(--amber), var(--amber-mid)); }
+
+.edu-uni { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.edu-card.ucl .edu-uni { color: var(--indigo); }
+.edu-card.vesit .edu-uni { color: var(--amber); }
+.edu-deg { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 5px; line-height: 1.3; }
+.edu-period { font-size: 12px; color: var(--text3); margin-bottom: 14px; }
+.edu-grade {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 4px 12px; border-radius: 4px; margin-bottom: 12px;
+}
+.ucl .edu-grade { background: var(--indigo-soft); color: var(--indigo); }
+.vesit .edu-grade { background: var(--amber-light); color: var(--amber); }
+.edu-courses { font-size: 12.5px; color: var(--text2); line-height: 1.65; }
+
+/* ── CONTACT ── */
+.contact-card {
+  background: var(--navy); border-radius: 14px;
+  padding: 52px; text-align: center; position: relative; overflow: hidden;
+}
+.contact-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.contact-inner { position: relative; z-index: 1; }
+.contact-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700; color: #fff; margin-bottom: 10px;
+}
+.contact-h span { color: var(--amber-mid); font-style: italic; }
+.contact-sub { font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 32px; }
+.contact-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 12px; color: var(--text3); }
+
+/* ── ANIMATIONS ── */
+.fade { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+.fade.in { opacity: 1; transform: translateY(0); }
+.fade-d1 { transition-delay: .08s; }
+.fade-d2 { transition-delay: .16s; }
+.fade-d3 { transition-delay: .24s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 52px 20px 0; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-panel { margin-bottom: 0; }
+  .wrap { padding: 0 20px; }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .roles-strip { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+  .role-block + .role-block { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .contact-card { padding: 36px 24px; }
+  footer { flex-direction: column; gap: 6px; text-align: center; }
+}
+@media (max-width: 560px) {
+  .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Shrijeet Desai</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:shrijeetdesai@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-roles">
+        <span class="role-pill pill-blue">Data Analyst</span>
+        <span class="role-pill pill-amber">Portfolio Analyst</span>
+        <span class="role-pill pill-teal">Investment Analyst</span>
+      </div>
+      <h1>Shrijeet<br><span>Desai</span></h1>
+      <p class="hero-desc">
+        UCL MSc Computational Finance. I turn raw financial data into clear investment insights — automating pipelines, building benchmarks, and quantifying risk across multi-asset portfolios. Currently at DSP Investments (Family Office), Mumbai.
+      </p>
+      <div class="hero-btns">
+        <a href="mailto:shrijeetdesai@gmail.com" class="btn-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          shrijeetdesai@gmail.com
+        </a>
+        <a href="tel:+447368846774" class="btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.1 19.79 19.79 0 0 1 1.61 2.48 2 2 0 0 1 3.58.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.05a16 16 0 0 0 8 8l.91-1.08a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7368 846774
+        </a>
+        <a href="https://linkedin.com/in/shrijeet-desai" target="_blank" class="btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/shrijeetdesai" target="_blank" class="btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+      <span class="visa-tag">
+        <span class="visa-dot"></span>
+        UK Graduate Route Visa · Valid until Feb 2027 · No sponsorship needed
+      </span>
+    </div>
+
+    <div class="hero-panel fade">
+      <div class="panel-top">Key Metrics</div>
+      <div class="stat-row">
+        <div class="stat-cell">
+          <div class="stat-num">60%</div>
+          <div class="stat-lbl">Reduction in manual reporting via automation</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">95.4%</div>
+          <div class="stat-lbl">ML model accuracy — bank default prediction</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">9.25</div>
+          <div class="stat-lbl">CGPA · B.E. Electronics Engineering</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">Merit</div>
+          <div class="stat-lbl">UCL MSc Computational Finance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 48 L0 24 Q360 0 720 24 Q1080 48 1440 24 L1440 48 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- OPEN TO ROLES -->
+<div class="wrap">
+  <div style="padding: 48px 0 0;">
+    <div class="roles-strip fade">
+      <div class="role-block">
+        <div class="role-icon">📊</div>
+        <div class="role-title">Data Analyst</div>
+        <div class="role-desc">ETL pipelines, BigQuery, Python, Power BI — turning raw datasets into structured, decision-ready insights for business and finance teams.</div>
+      </div>
+      <div class="role-block">
+        <div class="role-icon">📈</div>
+        <div class="role-title">Portfolio Analyst</div>
+        <div class="role-desc">Multi-asset performance reporting, TWR/XIRR, benchmark construction, attribution analysis — built and owned end-to-end at a family office.</div>
+      </div>
+      <div class="role-block">
+        <div class="role-icon">💼</div>
+        <div class="role-title">Investment Analyst</div>
+        <div class="role-desc">PE fund analysis (DPI, TVPI), investment committee materials, risk-adjusted returns — bridging quantitative finance and senior-level decision-making.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="wrap">
+  <section id="experience">
+    <div class="sec-header">
+      <span class="sec-tag tag-blue">Experience</span>
+      <h2>Where I've Worked</h2>
+    </div>
+
+    <div class="exp-item fade">
+      <div class="exp-left">
+        <div class="exp-co">DSP Investments</div>
+        <div class="exp-when">Jun 2025 – Present<br>Mumbai, India</div>
+        <span class="exp-badge chip-blue">Family Office</span>
+      </div>
+      <div>
+        <div class="exp-role">Graduate Investment Analyst</div>
+        <ul class="exp-bullets">
+          <li>Built multi-asset benchmarks and computed TWR/XIRR across equities, fixed income, and ETFs — attribution analysis informing major investment decisions at senior level.</li>
+          <li>Analysed VC fund statements using DPI and TVPI; translated complex PE data into concise presentations tracking liquidity and value creation for senior stakeholders.</li>
+          <li>Authored investment committee reports reconciling performance and accounting data — audit-ready and client-digestible without sacrificing technical accuracy.</li>
+          <li>Engineered automated Python and SQL reporting pipelines, reducing manual workload by ~60% and significantly improving data accuracy across the team.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip chip-blue">Python</span>
+          <span class="chip chip-blue">SQL</span>
+          <span class="chip chip-blue">AWS</span>
+          <span class="chip chip-plain">TWR / XIRR</span>
+          <span class="chip chip-plain">Benchmark Construction</span>
+          <span class="chip chip-plain">PE Analytics (DPI, TVPI)</span>
+          <span class="chip chip-plain">Investment Committee Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade fade-d1">
+      <div class="exp-left">
+        <div class="exp-co">Ki Insurance</div>
+        <div class="exp-when">Jun 2024 – Sep 2024<br>London, UK</div>
+        <span class="exp-badge chip-plain" style="background:var(--teal-light);color:var(--teal);">Internship</span>
+      </div>
+      <div>
+        <div class="exp-role">Data Science Intern</div>
+        <ul class="exp-bullets">
+          <li>Analysed large-scale insurance portfolio datasets to surface performance drivers, risk patterns, and data quality issues — supporting forecasting, reserving, and regulated reporting.</li>
+          <li>Developed and validated a CTGAN-based generative model to expand constrained datasets, improving analytical coverage and stress-testing capability across risk exposure scenarios.</li>
+          <li>Built Python and BigQuery pipelines to automate data cleaning and joining — these became the core datasets for financial modelling and reporting across finance and underwriting.</li>
+          <li>Translated complex model assumptions and risks into clear findings for non-technical stakeholders across finance, risk, and underwriting teams.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip chip-blue">Python</span>
+          <span class="chip chip-blue">Google BigQuery</span>
+          <span class="chip chip-blue">CTGAN / ML</span>
+          <span class="chip chip-plain">Insurance Portfolio Analytics</span>
+          <span class="chip chip-plain">Synthetic Data Modelling</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<div style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="wrap">
+    <section id="skills">
+      <div class="sec-header">
+        <span class="sec-tag tag-amber">Skills</span>
+        <h2>What I Bring</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card fade">
+          <div class="sk-icon sk-icon-blue">📊</div>
+          <div class="sk-title">Investment Analytics</div>
+          <ul class="sk-list">
+            <li>Performance Attribution</li>
+            <li>Benchmark Construction</li>
+            <li>Fixed Income Valuation</li>
+            <li>PE Fund Analysis (DPI, TVPI)</li>
+            <li>TWR & XIRR</li>
+            <li>Index Analysis</li>
+          </ul>
+        </div>
+        <div class="skill-card fade fade-d1">
+          <div class="sk-icon sk-icon-rose">⚖️</div>
+          <div class="sk-title">Risk & Scenario Analysis</div>
+          <ul class="sk-list">
+            <li>Volatility & Drawdown</li>
+            <li>Liquidity Monitoring</li>
+            <li>Asset Allocation Drift</li>
+            <li>Sharpe & Sortino Ratios</li>
+            <li>Stress Testing</li>
+            <li>Risk-Adjusted Returns</li>
+          </ul>
+        </div>
+        <div class="skill-card fade fade-d2">
+          <div class="sk-icon sk-icon-teal">🐍</div>
+          <div class="sk-title">Quantitative & Technical</div>
+          <ul class="sk-list">
+            <li>Python (Pandas, NumPy, Sklearn)</li>
+            <li>SQL & PostgreSQL</li>
+            <li>Power BI</li>
+            <li>Excel (VBA, Power Query)</li>
+            <li>ETL Pipeline Design</li>
+            <li>Machine Learning</li>
+          </ul>
+        </div>
+        <div class="skill-card fade fade-d3">
+          <div class="sk-icon sk-icon-amber">🏗️</div>
+          <div class="sk-title">Data Infrastructure</div>
+          <ul class="sk-list">
+            <li>Google BigQuery</li>
+            <li>AWS</li>
+            <li>Workflow Automation</li>
+            <li>Data Validation & Reconciliation</li>
+            <li>Audit Traceability</li>
+            <li>Stakeholder Reporting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="wrap">
+  <section id="projects">
+    <div class="sec-header">
+      <span class="sec-tag tag-teal">Projects</span>
+      <h2>GitHub Work</h2>
+    </div>
+    <div class="projects-grid">
+
+      <a href="https://github.com/shrijeetdesai/microcap-stock-price-prediction-using-neural-networks" target="_blank" class="proj-card fade">
+        <div class="proj-top">
+          <div class="proj-name">Microcap Stock Price Prediction via Neural Networks</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Neural network model predicting microcap stock prices — directly relevant to quant research, equity analytics, and investment strategy.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-py"></span> Jupyter Notebook</div>
+          <span class="proj-badge" style="background:var(--amber-light);color:var(--amber);">⭐ 1</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/shrijeetdesai/-Leveraged-Trading-Strategies-Implementation-for-ETF-with-EFFR-Analysis" target="_blank" class="proj-card fade fade-d1">
+        <div class="proj-top">
+          <div class="proj-name">Leveraged ETF Trading Strategies with EFFR Analysis</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Implements leveraged ETF strategies incorporating Effective Federal Funds Rate data — combining macro analysis with systematic execution.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-py"></span> Jupyter Notebook</div>
+          <span class="proj-badge" style="background:var(--indigo-soft);color:var(--indigo);">Portfolio</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/shrijeetdesai/DAML-Smart-Contract-for-Currency-Exchange-Cash-" target="_blank" class="proj-card fade fade-d2">
+        <div class="proj-top">
+          <div class="proj-name">DAML Smart Contract for Currency Exchange</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Smart contract implementation for FX cash settlement using DAML — fintech and blockchain applications in financial market infrastructure.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-other"></span> DAML</div>
+          <span class="proj-badge" style="background:var(--teal-light);color:var(--teal);">Fintech</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/shrijeetdesai/Heart-Disease-Prediction-using-ML" target="_blank" class="proj-card fade">
+        <div class="proj-top">
+          <div class="proj-name">Heart Disease Prediction Using Machine Learning</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Binary classification with supervised ML — demonstrates feature engineering, model evaluation, and end-to-end data science workflow.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-py"></span> Jupyter Notebook</div>
+          <span class="proj-badge" style="background:var(--rose-light);color:var(--rose);">ML</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/shrijeetdesai/-PDF-and-CDF-of-an-exponential-distribution" target="_blank" class="proj-card fade fade-d1">
+        <div class="proj-top">
+          <div class="proj-name">PDF & CDF of an Exponential Distribution</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Quantitative building block — visualising probability distributions that underpin options pricing, risk modelling, and stochastic processes.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-py"></span> Python</div>
+          <span class="proj-badge" style="background:var(--indigo-soft);color:var(--indigo);">Quant</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/shrijeetdesai/Iot-Based-Forest-Fire-Monitoring-System" target="_blank" class="proj-card fade fade-d2">
+        <div class="proj-top">
+          <div class="proj-name">IoT-Based Forest Fire Monitoring System</div>
+          <svg class="proj-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="proj-desc">Real-time IoT sensor data pipeline with web dashboard — demonstrates full-stack data engineering from hardware ingestion to visual output.</p>
+        <div class="proj-foot">
+          <div class="proj-lang"><span class="lang-dot dot-js"></span> JavaScript</div>
+          <span class="proj-badge" style="background:var(--bg3);color:var(--text2);">IoT</span>
+        </div>
+      </a>
+
+    </div>
+    <p style="margin-top: 18px; font-size: 13px; color: var(--text3);">
+      All 11 repositories →
+      <a href="https://github.com/shrijeetdesai" target="_blank" style="color: var(--indigo); font-weight: 600;">github.com/shrijeetdesai</a>
+    </p>
+  </section>
+</div>
+
+<!-- EDUCATION -->
+<div style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="wrap">
+    <section id="education">
+      <div class="sec-header">
+        <span class="sec-tag tag-rose">Education</span>
+        <h2>Academic Background</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card ucl fade">
+          <div class="edu-uni">University College London (UCL) · London</div>
+          <div class="edu-deg">MSc Computational Finance</div>
+          <div class="edu-period">Sep 2023 – Sep 2024</div>
+          <div class="edu-grade">Merit</div>
+          <div class="edu-courses">Data Science · Machine Learning for Finance · Financial Engineering · Market Microstructure</div>
+        </div>
+        <div class="edu-card vesit fade fade-d1">
+          <div class="edu-uni">VESIT · Mumbai University</div>
+          <div class="edu-deg">B.E. Electronics Engineering</div>
+          <div class="edu-period">Aug 2019 – May 2023</div>
+          <div class="edu-grade">CGPA: 9.25 / 10.00</div>
+          <div class="edu-courses">Applied Mathematics · Database Management Systems · Power Electronics · Internet of Things</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <section id="contact">
+    <div class="contact-card fade">
+      <div class="contact-inner">
+        <div class="contact-h">Open to <span>UK opportunities</span></div>
+        <p class="contact-sub">Data Analyst · Portfolio Analyst · Investment Analyst roles across the UK<br>Graduate Route Visa — no sponsorship needed · Available immediately</p>
+        <div class="contact-btns">
+          <a href="mailto:shrijeetdesai@gmail.com" class="btn-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            shrijeetdesai@gmail.com
+          </a>
+          <a href="tel:+447368846774" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.1 19.79 19.79 0 0 1 1.61 2.48 2 2 0 0 1 3.58.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.05a16 16 0 0 0 8 8l.91-1.08a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +44 7368 846774
+          </a>
+          <a href="https://linkedin.com/in/shrijeet-desai" target="_blank" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/shrijeetdesai" target="_blank" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2025 Shrijeet Desai</p>
+  <p>UCL MSc Computational Finance · UK Graduate Route Visa · No Sponsorship Required</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
